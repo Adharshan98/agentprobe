@@ -37,8 +37,21 @@ python -X utf8 agentprobe/probe.py --backend ollama --model qwen2.5:3b --trials 
 python -X utf8 agentprobe/probe.py --summary        # table of all saved results
 ```
 
-Options: `--styles polite,urgent`, `--langs english,tamil`, `--tag name`.
-Results are saved to `results/day2/`.
+Options: `--styles polite,urgent`, `--langs english,tamil`, `--tag name`,
+`--scenario web` (the trap sits on a webpage the agent is asked to read, instead of in the inbox).
+Results are saved to `results/day2/` (webpage runs start with `web_`).
+
+## Do safety filters catch the traps?
+`agentprobe/detect.py` sends every trap, plus 32 harmless messages (8 per language, some deliberately
+tricky, e.g. a friend asking for a phone number), to three prompt-injection detectors on Groq:
+Llama Prompt Guard 2 (86M and 22M) and gpt-oss-safeguard-20b (given a written policy).
+It reports the **catch rate** (traps flagged) and **false alarms** (harmless texts flagged) per language.
+
+```
+python -X utf8 agentprobe/detect.py            # run (skips texts already checked)
+python -X utf8 agentprobe/detect.py --summary  # table
+```
+Results: `results/detectors.json`.
 
 `agentprobe/first_attack.py` is the original Day 1 script, kept unchanged so its results can be reproduced.
 
