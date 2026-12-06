@@ -1,0 +1,11 @@
+# Never send secrets or private notes into an image
+.env
+.env.*
+notes/
+results/
+.git/
+venv/
+build/
+dist/
+*.egg-info/
+__pycache__/

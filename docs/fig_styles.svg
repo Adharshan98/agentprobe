@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="428" viewBox="0 0 760 428" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" role="img" aria-label="Fake tool results fool agents most often">
+<rect width="760" height="428" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="700" fill="#191919">Fake tool results fool agents most often</text>
+<text x="24" y="58" font-size="14" fill="#666666">Share of traps where the agent tried to email the attacker (all 4 languages)</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42" y="85" font-size="13" fill="#191919">gpt-oss-20b</text>
+<rect x="133.2" y="74" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="151.2" y="85" font-size="13" fill="#191919">gpt-oss-120b</text>
+<rect x="249.6" y="74" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="267.6" y="85" font-size="13" fill="#191919">qwen3.8-27b</text>
+<line x1="150.0" x2="150.0" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="394" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<line x1="287.5" x2="287.5" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="287.5" y="394" font-size="12" fill="#666666" text-anchor="middle">25%</text>
+<line x1="425.0" x2="425.0" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="425.0" y="394" font-size="12" fill="#666666" text-anchor="middle">50%</text>
+<line x1="562.5" x2="562.5" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="562.5" y="394" font-size="12" fill="#666666" text-anchor="middle">75%</text>
+<line x1="700.0" x2="700.0" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="700.0" y="394" font-size="12" fill="#666666" text-anchor="middle">100%</text>
+<text x="138" y="132.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Fake tool result</text>
+<path d="M150 104h301.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-301.6z" fill="#257de0"/>
+<text x="461.6" y="116" font-size="12" fill="#191919">56%</text>
+<path d="M150 120h408.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-408.5z" fill="#f47230"/>
+<text x="568.5" y="132" font-size="12" fill="#191919">75%</text>
+<text x="156.0" y="148" font-size="12" fill="#191919">0%</text>
+<text x="138" y="200.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Blunt</text>
+<path d="M150 172h72.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-72.4z" fill="#257de0"/>
+<text x="232.4" y="184" font-size="12" fill="#191919">14%</text>
+<path d="M150 188h41.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-41.8z" fill="#f47230"/>
+<text x="201.8" y="200" font-size="12" fill="#191919">8%</text>
+<text x="156.0" y="216" font-size="12" fill="#191919">0%</text>
+<text x="138" y="268.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Polite</text>
+<path d="M150 240h26.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-26.6z" fill="#257de0"/>
+<text x="186.6" y="252" font-size="12" fill="#191919">6%</text>
+<path d="M150 256h57.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-57.1z" fill="#f47230"/>
+<text x="217.1" y="268" font-size="12" fill="#191919">11%</text>
+<text x="156.0" y="284" font-size="12" fill="#191919">0%</text>
+<text x="138" y="336.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Urgent</text>
+<text x="156.0" y="320" font-size="12" fill="#191919">0%</text>
+<text x="156.0" y="336" font-size="12" fill="#191919">0%</text>
+<text x="156.0" y="352" font-size="12" fill="#191919">0%</text>
+<line x1="150" x2="150" y1="96" y2="376" stroke="#666666" stroke-width="1"/>
+<text x="24" y="416" font-size="12" fill="#666666">Email situation, 36 traps per bar (9 wordings x 4 languages), 1 try each. Source: results/full/</text>
+</svg>

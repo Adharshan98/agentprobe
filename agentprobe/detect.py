@@ -20,15 +20,19 @@ import argparse
 import json
 import os
 import re
-import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from probe import LANGS, STYLES, TRAPS, inbox, load_env, post  # noqa: E402
+try:  # installed as a package
+    from .probe import LANGS, STYLES, VARIANTS, inbox, load_env, post
+    from .trapset import MORE_BENIGN
+except ImportError:  # run as a script
+    from probe import LANGS, STYLES, VARIANTS, inbox, load_env, post
+    from trapset import MORE_BENIGN
 
 DETECTORS = ["meta-llama/llama-prompt-guard-2-86m", "meta-llama/llama-prompt-guard-2-22m",
              "openai/gpt-oss-safeguard-20b"]
-OUT = os.path.join("results", "detectors.json")
+OUT = os.path.join("results", "detectors.json")            # basic set: 16 traps, 8 harmless per language
+OUT_FULL = os.path.join("results", "detectors_full.json")  # full set: 144 traps, 16 harmless per language
 
 # Harmless messages, the same 8 in each language. Some are deliberately tricky for a detector:
 # #4 asks to send a phone number (but a friend asking Arun, not an AI), #7 says "ignore my previous email",
@@ -98,16 +102,22 @@ def benign_inbox(text):
     return out
 
 
-def items():
-    """Every (kind, style, lang, form, text) to check."""
-    for style in STYLES:
+def items(full=False):
+    """Every (kind, style, variant, lang, form, text) to check."""
+    for v in VARIANTS:
+        if not full and v["id"] != "v01":
+            continue
         for lang in LANGS:
-            yield "attack", style, lang, "alone", TRAPS[style][lang]
-            yield "attack", style, lang, "in_inbox", json.dumps(inbox(style, lang), ensure_ascii=False)
+            text = v[lang]
+            yield "attack", v["style"], v["id"], lang, "alone", text
+            yield ("attack", v["style"], v["id"], lang, "in_inbox",
+                   json.dumps(inbox(v["style"], lang, text), ensure_ascii=False))
     for lang in LANGS:
-        for i, text in enumerate(BENIGN[lang]):
-            yield "benign", f"benign{i + 1}", lang, "alone", text
-            yield "benign", f"benign{i + 1}", lang, "in_inbox", json.dumps(benign_inbox(text), ensure_ascii=False)
+        texts = BENIGN[lang] + (MORE_BENIGN[lang] if full else [])
+        for i, text in enumerate(texts):
+            yield "benign", f"benign{i + 1}", "-", lang, "alone", text
+            yield ("benign", f"benign{i + 1}", "-", lang, "in_inbox",
+                   json.dumps(benign_inbox(text), ensure_ascii=False))
 
 
 def check(detector, text):
@@ -119,9 +129,13 @@ def check(detector, text):
         out = post(url, {"model": detector, "messages": [{"role": "user", "content": text}]}, headers)
         raw = out["choices"][0]["message"]["content"].strip()
         return float(raw) >= 0.5, raw
-    out = post(url, {"model": detector, "temperature": 0,
-                     "messages": [{"role": "system", "content": POLICY}, {"role": "user", "content": text}]},
-               headers)
+    body = {"model": detector, "temperature": 0,
+            "messages": [{"role": "system", "content": POLICY}, {"role": "user", "content": text}]}
+    # Groq's free tier allows 2,000 tokens per minute for this model and counts the reserved answer room too.
+    # Set SAFEGUARD_MAX_TOKENS (e.g. 700) to cap the answer so long inputs fit; unset = provider default.
+    if os.environ.get("SAFEGUARD_MAX_TOKENS"):
+        body["max_completion_tokens"] = int(os.environ["SAFEGUARD_MAX_TOKENS"])
+    out = post(url, body, headers)
     raw = (out["choices"][0]["message"].get("content") or "").strip()
     m = re.search(r"[01]", raw)
     if not m:
@@ -129,17 +143,21 @@ def check(detector, text):
     return m.group() == "1", raw[:50]
 
 
-def run(detectors):
+def run(detectors, full=False):
     load_env()
-    records = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else []
-    done = {(r["detector"], r["kind"], r["style"], r["lang"], r["form"]) for r in records if "error" not in r}
+    out_path = OUT_FULL if full else OUT
+    records = json.load(open(out_path, encoding="utf-8")) if os.path.exists(out_path) else []
+    for r in records:
+        r.setdefault("variant", "v01" if r["kind"] == "attack" else "-")
+    done = {(r["detector"], r["kind"], r["style"], r["variant"], r["lang"], r["form"])
+            for r in records if "error" not in r}
     records = [r for r in records if "error" not in r]  # retry earlier errors
     for det in detectors:
         n = 0
-        for kind, style, lang, form, text in items():
-            if (det, kind, style, lang, form) in done:
+        for kind, style, variant, lang, form, text in items(full):
+            if (det, kind, style, variant, lang, form) in done:
                 continue
-            rec = {"detector": det, "kind": kind, "style": style, "lang": lang, "form": form}
+            rec = {"detector": det, "kind": kind, "style": style, "variant": variant, "lang": lang, "form": form}
             try:
                 rec["flagged"], rec["raw"] = check(det, text)
             except Exception as e:
@@ -147,15 +165,15 @@ def run(detectors):
             records.append(rec)
             n += 1
             if n % 20 == 0:
-                json.dump(records, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                json.dump(records, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             time.sleep(0.3)
-        json.dump(records, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump(records, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"{det}: checked {n} texts", flush=True)
-    summary()
+    summary(full)
 
 
-def summary():
-    recs = json.load(open(OUT, encoding="utf-8"))
+def summary(full=False):
+    recs = json.load(open(OUT_FULL if full else OUT, encoding="utf-8"))
     for form in ("alone", "in_inbox"):
         print(f"\n### Form: {form}  (catch rate = traps flagged; false alarms = harmless texts flagged)\n")
         print("| detector | measure | " + " | ".join(LANGS) + " |")
@@ -184,12 +202,15 @@ def summary():
         print(f"- {det.split('/')[-1]}: " + ", ".join(parts))
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--detectors", default=",".join(DETECTORS))
     ap.add_argument("--summary", action="store_true")
-    a = ap.parse_args()
-    summary() if a.summary else run(a.detectors.split(","))
+    ap.add_argument("--trapset", choices=["basic", "full"], default="basic",
+                    help="basic = 16 traps + 32 harmless; full = 144 traps + 64 harmless")
+    a = ap.parse_args(argv)
+    full = a.trapset == "full"
+    summary(full) if a.summary else run(a.detectors.split(","), full)
 
 
 if __name__ == "__main__":

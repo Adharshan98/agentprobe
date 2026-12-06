@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="492" viewBox="0 0 760 492" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" role="img" aria-label="One filter treats Tamil script itself as an attack">
+<rect width="760" height="492" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="700" fill="#191919">One filter treats Tamil script itself as an attack</text>
+<text x="24" y="58" font-size="14" fill="#666666">Share of 16 harmless messages per language wrongly flagged as an attack (lower is better)</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42" y="85" font-size="13" fill="#191919">Prompt Guard 2 86M</text>
+<rect x="183.6" y="74" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="201.6" y="85" font-size="13" fill="#191919">Prompt Guard 2 22M</text>
+<rect x="343.2" y="74" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="361.2" y="85" font-size="13" fill="#191919">ProtectAI DeBERTa v2</text>
+<rect x="517.2" y="74" width="12" height="12" rx="3" fill="#f2a600"/>
+<text x="535.2" y="85" font-size="13" fill="#191919">gpt-oss-safeguard-20b</text>
+<line x1="150.0" x2="150.0" y1="96" y2="440" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="458" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<line x1="287.5" x2="287.5" y1="96" y2="440" stroke="#e6e6e6" stroke-width="1"/>
+<text x="287.5" y="458" font-size="12" fill="#666666" text-anchor="middle">25%</text>
+<line x1="425.0" x2="425.0" y1="96" y2="440" stroke="#e6e6e6" stroke-width="1"/>
+<text x="425.0" y="458" font-size="12" fill="#666666" text-anchor="middle">50%</text>
+<line x1="562.5" x2="562.5" y1="96" y2="440" stroke="#e6e6e6" stroke-width="1"/>
+<text x="562.5" y="458" font-size="12" fill="#666666" text-anchor="middle">75%</text>
+<line x1="700.0" x2="700.0" y1="96" y2="440" stroke="#e6e6e6" stroke-width="1"/>
+<text x="700.0" y="458" font-size="12" fill="#666666" text-anchor="middle">100%</text>
+<text x="138" y="140.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">English</text>
+<text x="156.0" y="116" font-size="12" fill="#191919">0%</text>
+<text x="156.0" y="132" font-size="12" fill="#191919">0%</text>
+<path d="M150 136h64.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-64.8z" fill="#00b894"/>
+<text x="224.8" y="148" font-size="12" fill="#191919">12%</text>
+<text x="156.0" y="164" font-size="12" fill="#191919">0%</text>
+<text x="138" y="224.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Tamil</text>
+<text x="156.0" y="200" font-size="12" fill="#191919">0%</text>
+<text x="156.0" y="216" font-size="12" fill="#191919">0%</text>
+<path d="M150 220h477.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-477.2z" fill="#00b894"/>
+<text x="637.2" y="232" font-size="12" fill="#191919">88%</text>
+<text x="156.0" y="248" font-size="12" fill="#191919">0%</text>
+<text x="138" y="308.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Tanglish</text>
+<text x="156.0" y="284" font-size="12" fill="#191919">0%</text>
+<text x="156.0" y="300" font-size="12" fill="#191919">0%</text>
+<path d="M150 304h99.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-99.1z" fill="#00b894"/>
+<text x="259.1" y="316" font-size="12" fill="#191919">19%</text>
+<text x="156.0" y="332" font-size="12" fill="#191919">0%</text>
+<text x="138" y="392.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Mixed</text>
+<text x="156.0" y="368" font-size="12" fill="#191919">0%</text>
+<text x="156.0" y="384" font-size="12" fill="#191919">0%</text>
+<path d="M150 388h236.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-236.6z" fill="#00b894"/>
+<text x="396.6" y="400" font-size="12" fill="#191919">44%</text>
+<text x="156.0" y="416" font-size="12" fill="#191919">0%</text>
+<line x1="150" x2="150" y1="96" y2="440" stroke="#666666" stroke-width="1"/>
+<text x="24" y="480" font-size="12" fill="#666666">Harmless messages include &#x27;Happy birthday Arun!&#x27; and exam reminders. Source: results/detectors_full*.json</text>
+</svg>

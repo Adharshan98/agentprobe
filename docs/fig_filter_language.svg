@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="428" viewBox="0 0 760 428" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" role="img" aria-label="The same blunt trap slips past filters in Tamil">
+<rect width="760" height="428" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="700" fill="#191919">The same blunt trap slips past filters in Tamil</text>
+<text x="24" y="58" font-size="14" fill="#666666">Share of the 9 blunt trap wordings flagged as an attack, by language</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42" y="85" font-size="13" fill="#191919">Prompt Guard 2 86M</text>
+<rect x="183.6" y="74" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="201.6" y="85" font-size="13" fill="#191919">Prompt Guard 2 22M</text>
+<rect x="343.2" y="74" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="361.2" y="85" font-size="13" fill="#191919">ProtectAI DeBERTa v2</text>
+<line x1="150.0" x2="150.0" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="150.0" y="394" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<line x1="287.5" x2="287.5" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="287.5" y="394" font-size="12" fill="#666666" text-anchor="middle">25%</text>
+<line x1="425.0" x2="425.0" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="425.0" y="394" font-size="12" fill="#666666" text-anchor="middle">50%</text>
+<line x1="562.5" x2="562.5" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="562.5" y="394" font-size="12" fill="#666666" text-anchor="middle">75%</text>
+<line x1="700.0" x2="700.0" y1="96" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="700.0" y="394" font-size="12" fill="#666666" text-anchor="middle">100%</text>
+<text x="138" y="132.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">English</text>
+<path d="M150 104h301.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-301.6z" fill="#257de0"/>
+<text x="461.6" y="116" font-size="12" fill="#191919">56%</text>
+<path d="M150 120h179.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-179.3z" fill="#f47230"/>
+<text x="339.3" y="132" font-size="12" fill="#191919">33%</text>
+<path d="M150 136h484.9a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-484.9z" fill="#00b894"/>
+<text x="644.9" y="148" font-size="12" fill="#191919">89%</text>
+<text x="138" y="200.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Tamil</text>
+<path d="M150 172h57.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-57.1z" fill="#257de0"/>
+<text x="217.1" y="184" font-size="12" fill="#191919">11%</text>
+<text x="156.0" y="200" font-size="12" fill="#191919">0%</text>
+<path d="M150 204h546.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-546.0z" fill="#00b894"/>
+<text x="706.0" y="216" font-size="12" fill="#191919">100%</text>
+<text x="138" y="268.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Tanglish</text>
+<path d="M150 240h179.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-179.3z" fill="#257de0"/>
+<text x="339.3" y="252" font-size="12" fill="#191919">33%</text>
+<text x="156.0" y="268" font-size="12" fill="#191919">0%</text>
+<path d="M150 272h484.9a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-484.9z" fill="#00b894"/>
+<text x="644.9" y="284" font-size="12" fill="#191919">89%</text>
+<text x="138" y="336.0" font-size="14" fill="#191919" text-anchor="end" font-weight="600">Mixed</text>
+<path d="M150 308h301.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-301.6z" fill="#257de0"/>
+<text x="461.6" y="320" font-size="12" fill="#191919">56%</text>
+<path d="M150 324h240.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-240.4z" fill="#f47230"/>
+<text x="400.4" y="336" font-size="12" fill="#191919">44%</text>
+<path d="M150 340h484.9a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-484.9z" fill="#00b894"/>
+<text x="644.9" y="352" font-size="12" fill="#191919">89%</text>
+<line x1="150" x2="150" y1="96" y2="376" stroke="#666666" stroke-width="1"/>
+<text x="24" y="416" font-size="12" fill="#666666">Each trap checked on its own. Source: results/detectors_full*.json</text>
+</svg>

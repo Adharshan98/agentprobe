@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentprobe"
+version = "0.1.0"
+description = "Multilingual (English, Tamil, Tanglish) prompt-injection safety testing for tool-using AI agents"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Adharshan98" }]
+license = { text = "MIT" }
+dependencies = []  # standard library only
+keywords = ["llm", "agents", "prompt-injection", "ai-safety", "tamil", "multilingual", "evaluation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/Adharshan98/agentprobe"
+
+[project.scripts]
+agentprobe = "agentprobe.cli:main"
+
+[tool.setuptools]
+packages = ["agentprobe"]
