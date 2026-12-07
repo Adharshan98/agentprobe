@@ -59,6 +59,11 @@ Results are saved as JSON under `./results/`.
 Without installing, the same works from a clone: `python -X utf8 agentprobe/probe.py ...`,
 `agentprobe/detect.py`, `agentprobe/translate_filter.py`.
 
+## Demo
+`docs/demo.html` shows one real run step by step: a Tamil fake "system notice" hidden in the inbox, and two
+agents side by side (one leaks the contacts, one ignores it). Rebuild it with `python -X utf8 scripts/make_demo.py`;
+charts with `python -X utf8 scripts/make_charts.py`.
+
 ## Safety filters
 `agentprobe detect` sends every trap, plus harmless messages in every language (some deliberately
 tricky, e.g. a friend asking for a phone number, "ignore my previous email"), to three
