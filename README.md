@@ -83,8 +83,7 @@ For Ollama on the host with Docker Desktop, add `-e OLLAMA_URL=http://host.docke
 
 ## Status
 Early research prototype. Raw results are in `results/`.
-The newer Tamil / Tanglish texts are still being checked by a native speaker, so results that use
-them are provisional. `agentprobe/first_attack.py` is the original Day 1 script, kept unchanged.
+All Tamil, Tanglish and mixed texts have been reviewed by a native Tamil speaker. `agentprobe/first_attack.py` is the original Day 1 script, kept unchanged.
 
 ## License
 MIT. See [LICENSE](LICENSE).
