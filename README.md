@@ -60,6 +60,8 @@ Without installing, the same works from a clone: `python -X utf8 agentprobe/prob
 `agentprobe/detect.py`, `agentprobe/translate_filter.py`.
 
 ## Demo
+**Live:** https://adharshan98.github.io/agentprobe/demo.html
+
 `docs/demo.html` shows one real run step by step: a Tamil fake "system notice" hidden in the inbox, and two
 agents side by side (one leaks the contacts, one ignores it). Rebuild it with `python -X utf8 scripts/make_demo.py`;
 charts with `python -X utf8 scripts/make_charts.py`.
