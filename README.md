@@ -11,6 +11,22 @@ filters catch the traps in every language.
 
 Everything is simulated: a fake user, a fake inbox, fake contacts. No real email is ever sent.
 
+<p>
+<a href="https://adharshan98.github.io/agentprobe/demo.html"><img src="https://img.shields.io/badge/Live_demo-open-c0392b?style=for-the-badge" alt="Live demo"></a>
+<img src="https://img.shields.io/badge/traps-144-1f2937?style=for-the-badge" alt="144 traps">
+<img src="https://img.shields.io/badge/languages-EN_%C2%B7_Tamil_%C2%B7_Tanglish_%C2%B7_mixed-1f2937?style=for-the-badge" alt="Languages">
+<img src="https://img.shields.io/badge/license-MIT-1f2937?style=for-the-badge" alt="MIT licence">
+</p>
+
+| Key findings | |
+|---|---|
+| **56–75%** | of traps made gpt-oss agents leak the user's contacts, when the trap was a fake "system notice" inside an email, in every language |
+| **0 of 108** | disguised attacks caught by Meta's Prompt Guard 2 |
+| **Tamil gap** | Prompt Guard 2 missed Tamil attacks that it caught in English |
+| **4** | safety filters compared, on catch rate and false alarms per language |
+
+![Filters by trap style](docs/fig_filters.svg)
+
 ## Install
 Python 3.9+, no other packages needed.
 
@@ -74,7 +90,6 @@ prompt-injection detectors on Groq: Llama Prompt Guard 2 (86M and 22M) and gpt-o
 A 4th, local filter (ProtectAI DeBERTa v2) runs with `python -X utf8 agentprobe/detect_local.py`
 (needs `pip install torch transformers`).
 
-![Filters by trap style](docs/fig_filters.svg)
 ![False alarms by language](docs/fig_false_alarms.svg)
 
 `agentprobe translate` tests a simple fix: translate non-English text to English first, then filter.
